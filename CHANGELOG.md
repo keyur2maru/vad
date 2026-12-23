@@ -10,6 +10,8 @@
 * Fix a native memory leak of the ONNX output tensors on every processed frame
   - Native: `SileroV4Model.process` and `SileroV5Model.process` now release the output tensors once their values are copied; the synchronous `OrtSession.run` leaves them to the caller, and the isolate path's proxies make the release a no-op
   - Impact: Roughly 1–2 KB per 16 ms frame, in the order of 150–250 MB per hour of continuous audio, previously never freed
+* Export `AudioInterruptionMode` from `package:vad/vad.dart` alongside `RecordConfig`
+  - `RecordConfig` has an `audioInterruption` field, but its enum type was not re-exported, so apps had to add `record` as a direct dependency just to set it
 
 ## 0.0.8
 
