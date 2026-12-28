@@ -1,15 +1,8 @@
 ## 0.0.9
 
-* Fix native `SIGBUS` crash on 32-bit ARM (`armeabi-v7a`) when creating the ONNX Runtime session
-  - Native: Add `defaultGraphOptimizationLevel()`, which selects `ortDisableAll` on 32-bit platforms and keeps `ortEnableAll` everywhere else
-  - Native: Use it in `SileroV4Model.create` and `SileroV5Model.create` instead of the previously hard-coded `ortEnableAll`
-  - Cause: ONNX Runtime's `CommonSubexpressionElimination` pass hashes single-element tensor attributes by `reinterpret_cast`ing the protobuf `raw_data` pointer to `const float*` / `const int64_t*`. Those payloads start at arbitrary byte offsets, and on 32-bit ARM the VFP float load and the 64-bit `ldrd` both require natural alignment, so the process dies with `SIGBUS`/`BUS_ADRALN` inside `CreateSessionFromArray` (see microsoft/onnxruntime#26323)
-  - Scope: Affects both bundled models — `silero_vad_v5.onnx` has 263 misaligned single-element INT64 attributes, `silero_vad_legacy.onnx` has 3 misaligned FLOAT ones — so it could not be worked around by choosing a different model
-  - Diagnostics: Include `graphOpt=` in the `VadModel: creating OrtSession (...)` breadcrumb
-  - Fixes #21
-* Fix a native memory leak of the ONNX output tensors on every processed frame
-  - Native: `SileroV4Model.process` and `SileroV5Model.process` now release the output tensors once their values are copied; the synchronous `OrtSession.run` leaves them to the caller, and the isolate path's proxies make the release a no-op
-  - Impact: Roughly 1–2 KB per 16 ms frame, in the order of 150–250 MB per hour of continuous audio, previously never freed
+* Fixed iOS and macOS installation when the ONNX Runtime download server is unavailable. The plugin now downloads verified 1.22.0 archives from GitHub Releases.
+* Fixed a startup crash on 32-bit ARM devices.
+* Fixed a native memory leak during speech detection.
 
 ## 0.0.8
 

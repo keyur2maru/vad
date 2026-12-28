@@ -3,11 +3,6 @@ PODS:
     - Flutter
     - FlutterMacOS
   - Flutter (1.0.0)
-  - onnxruntime-c (1.22.0)
-  - onnxruntime-objc (1.22.0):
-    - onnxruntime-objc/Core (= 1.22.0)
-  - onnxruntime-objc/Core (1.22.0):
-    - onnxruntime-c (= 1.22.0)
   - path_provider_foundation (0.0.1):
     - Flutter
     - FlutterMacOS
@@ -15,9 +10,8 @@ PODS:
     - Flutter
   - record_ios (1.1.0):
     - Flutter
-  - vad (0.0.6):
+  - vad (0.0.9):
     - Flutter
-    - onnxruntime-objc (= 1.22.0)
 
 DEPENDENCIES:
   - audioplayers_darwin (from `.symlinks/plugins/audioplayers_darwin/darwin`)
@@ -26,11 +20,6 @@ DEPENDENCIES:
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
   - record_ios (from `.symlinks/plugins/record_ios/ios`)
   - vad (from `.symlinks/plugins/vad/ios`)
-
-SPEC REPOS:
-  trunk:
-    - onnxruntime-c
-    - onnxruntime-objc
 
 EXTERNAL SOURCES:
   audioplayers_darwin:
@@ -49,12 +38,10 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   audioplayers_darwin: 4f9ca89d92d3d21cec7ec580e78ca888e5fb68bd
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  onnxruntime-c: 7f778680e96145956c0a31945f260321eed2611a
-  onnxruntime-objc: 83d28b87525bd971259a66e153ea32b5d023de19
   path_provider_foundation: bb55f6dbba17d0dccd6737fe6f7f34fbd0376880
   permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
   record_ios: f75fa1d57f840012775c0e93a38a7f3ceea1a374
-  vad: 7934867589afe53567f492df66fb1615f2185822
+  vad: 38db9c30edf5c63392f672a06a5dc998a2c0849e
 
 PODFILE CHECKSUM: 22914e45e9664d8de7a540d400bf5f735ca376fd
 

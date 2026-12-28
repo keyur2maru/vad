@@ -146,6 +146,12 @@ You can also refer to the [VAD Example App](https://github.com/keyur2maru/vad/bl
 * For Local, refer to the workaround applied in the GitHub Pages demo page for the example app. It is achieved with the inclusion of [enable-threads.js](https://github.com/keyur2maru/vad/blob/master/example/web/enable-threads.js) and loading it in the [web/index.html#L24](https://github.com/keyur2maru/vad/blob/master/example/web/index.html#L24) file in the example app.
 
 
+#### Apple builds
+
+Use CocoaPods with iOS 15.1+ or macOS 13.3+. Set the deployment target in both Xcode and your Podfile. The first install downloads [ONNX Runtime 1.22.0 for Apple](https://github.com/keyur2maru/vad/releases/tag/ort-1.22.0) and checks the SHA-256 hashes. Remove any local ONNX Runtime pod overrides you added for VAD.
+
+For offline builds, download both ZIP files from that release. Set `VAD_ORT_ARCHIVE_DIR` to their absolute directory before running Flutter or CocoaPods. Keep the filenames unchanged. The variable is only needed for installation.
+
 #### iOS
 For iOS, you need to configure microphone permissions and other settings in your `Info.plist` file.
 1. **Add Microphone Usage Description:** Open `ios/Runner/Info.plist` and add the following entries to request microphone access:
@@ -196,7 +202,7 @@ Add the VAD Package to your `pubspec.yaml` dependencies:
 dependencies:
   flutter:
     sdk: flutter
-  vad: ^0.0.5
+  vad: ^0.0.9
   permission_handler: ^11.3.1
 ```
 Then, run `flutter pub get` to fetch the packages.

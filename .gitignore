@@ -34,3 +34,6 @@ example/pubspec.lock
 
 .flutter-plugins
 .flutter-plugins-dependencies
+# Apple dependencies fetched by CocoaPods
+/ios/Frameworks/
+/macos/Frameworks/
