@@ -9,4 +9,5 @@ export 'package:record/record.dart'
         AndroidAudioSource,
         AndroidService,
         AudioManagerMode,
-        IosAudioCategoryOption;
+        IosAudioCategoryOption,
+        AudioInterruptionMode;

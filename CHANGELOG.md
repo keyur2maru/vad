@@ -1,3 +1,8 @@
+## Unreleased
+
+* Export `AudioInterruptionMode` from `package:vad/vad.dart` alongside `RecordConfig`
+  - `RecordConfig` has an `audioInterruption` field, but its enum type was not re-exported, so apps had to add `record` as a direct dependency just to set it
+
 ## 0.0.9
 
 * Fixed iOS and macOS installation when the ONNX Runtime download server is unavailable. The plugin now downloads verified 1.22.0 archives from GitHub Releases.
